@@ -39,7 +39,7 @@ final class SessionFormation
              FROM sessions_formation sf
              JOIN formations f ON f.id = sf.formation_id
              JOIN salles s ON s.id = sf.salle_id
-             WHERE sf.statut IN ("PLANIFIEE","EN_COURS") AND sf.date_fin >= CURDATE()
+             WHERE sf.statut IN ("PLANIFIEE","EN_COURS") AND sf.date_fin >= CURDATE() AND f.actif = 1
              ORDER BY sf.date_debut'
         );
     }

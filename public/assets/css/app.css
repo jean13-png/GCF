@@ -1782,3 +1782,6 @@ img, video, iframe { max-width: 100%; }
 @media (max-width: 560px) {
     .tableau-messages .msg-cellule { min-width: 240px; }
 }
+
+/* Bouton « Voir plus de formations » (accueil et catalogue) */
+.voir-plus { text-align: center; margin-top: 34px; }

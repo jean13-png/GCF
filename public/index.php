@@ -41,6 +41,7 @@ $router = new App\Core\Router();
 $router->get('/', [HomeController::class, 'accueil']);
 $router->get('/nos-salles', [HomeController::class, 'salles']);
 $router->get('/comment-ca-marche', [HomeController::class, 'commentCaMarche']);
+$router->get('/catalogue', [HomeController::class, 'catalogue']);
 $router->get('/contact', [ContactController::class, 'publique']);
 $router->post('/contact', [ContactController::class, 'soumettre']);
 $router->get('/inscription', [InscriptionController::class, 'publique']);

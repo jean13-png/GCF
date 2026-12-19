@@ -16,7 +16,8 @@ final class HomeController
     {
         view('home/index', [
             'salles'           => Salle::actives(),
-            'formations'       => array_slice(Formation::tous(true), 0, 6),
+            'formations'       => array_slice(Formation::tous(true), 0, 3),
+            'nbFormations'     => count(Formation::tous(true)),
             'sessionsOuvertes' => array_slice(SessionFormation::ouvertes(), 0, 3),
             'stats'            => [
                 'salles'     => count(Salle::actives()),
@@ -24,6 +25,17 @@ final class HomeController
                 'apprenants' => User::compterApprenants(),
                 'sessions'   => count(SessionFormation::ouvertes()),
             ],
+        ]);
+    }
+
+    /**
+     * Page publique « Toutes les formations » : catalogue complet, atteint
+     * depuis le bouton « Voir plus de formations » de l'accueil.
+     */
+    public function catalogue(): void
+    {
+        view('home/catalogue', [
+            'formations' => Formation::tous(true),
         ]);
     }
 
