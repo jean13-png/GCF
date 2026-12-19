@@ -179,7 +179,7 @@
             <p class="accueil-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Réponse du gestionnaire sous 24 h ouvrées.</p>
         </div>
         <div class="accueil-split-media reveal">
-            <img src="<?= asset('img/salles.jpg') ?>" alt="Salle de réunion équipée avec écran de projection" loading="lazy" decoding="async" width="1400" height="1050">
+            <img src="<?= asset('img/salles.jpg') ?>" alt="Salle de conférence équipée : rangées de sièges face à un grand écran de projection" loading="lazy" decoding="async" width="1100" height="825">
             <div class="accueil-split-carte">
                 <i class="fas fa-calendar-check" aria-hidden="true"></i>
                 <div>
