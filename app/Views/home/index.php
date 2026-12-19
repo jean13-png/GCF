@@ -34,31 +34,6 @@
     </div>
 </section>
 
-<!-- Chiffres clés réels, posés à cheval sur le bas du hero -->
-<section class="accueil-stats" aria-label="Le centre en chiffres">
-    <div class="conteneur stats-grille">
-        <div class="stat-carte reveal">
-            <span class="stat-ic"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></span>
-            <span class="stat-valeur"><span data-compteur="<?= (int) $stats['formations'] ?>">0</span></span>
-            <span class="stat-libelle">formations<br>au catalogue</span>
-        </div>
-        <div class="stat-carte reveal">
-            <span class="stat-ic"><i class="fas fa-user-graduate" aria-hidden="true"></i></span>
-            <span class="stat-valeur"><span data-compteur="<?= (int) $stats['apprenants'] ?>">0</span></span>
-            <span class="stat-libelle">apprenants<br>inscrits</span>
-        </div>
-        <div class="stat-carte reveal">
-            <span class="stat-ic"><i class="fas fa-building-columns" aria-hidden="true"></i></span>
-            <span class="stat-valeur"><span data-compteur="<?= (int) $stats['salles'] ?>">0</span></span>
-            <span class="stat-libelle">salles équipées<br>et climatisées</span>
-        </div>
-        <div class="stat-carte reveal">
-            <span class="stat-ic"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
-            <span class="stat-valeur"><span data-compteur="<?= (int) $stats['sessions'] ?>">0</span></span>
-            <span class="stat-libelle">sessions ouvertes<br>à l'inscription</span>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      Catalogue des formations
