@@ -15,11 +15,11 @@
     ];
     $altParImage = [
         'formation-initiation.jpg'   => 'Débutants en apprentissage de l\'informatique en salle de formation',
-        'formation-bureautique.jpg'  => 'Apprenante en formation bureautique devant son ordinateur portable',
-        'formation-internet.jpg'     => 'Apprenante utilisant un ordinateur portable et un smartphone pour se connecter',
+        'formation-bureautique.jpg'  => 'Apprenante en formation bureautique devant un ordinateur portable, tableur et document à l\'écran',
+        'formation-internet.jpg'     => 'Apprenant utilisant un smartphone et un ordinateur portable pour se connecter',
         'formation-web.jpg'          => 'Développeur web au travail sur du code dans un bureau moderne',
         'formation-wordpress.jpg'    => 'Création de site web sur écran d\'ordinateur',
-        'formation-securite.jpg'     => 'Cadenas de la sécurité informatique sur une porte bleue',
+        'formation-securite.jpg'     => 'Cadenas posé sur un clavier d\'ordinateur, symbole de la sécurité informatique',
         'formation-reseaux.jpg'      => 'Câbles réseau raccordés à une baie serveur',
         'formation-maintenance.jpg'  => 'Réparation d\'une carte mère d\'ordinateur au tournevis',
     ];
