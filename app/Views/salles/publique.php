@@ -87,7 +87,7 @@
                         <a class="btn btn-discret carte-salle-cta" href="<?= url('/nos-salles/salle/' . (int) $s['id']) ?>">
                             <i class="fas fa-images" aria-hidden="true"></i> Voir les détails et les photos
                         </a>
-                        <a class="btn btn-primaire carte-salle-cta" href="<?= url('/reserver') ?>">
+                        <a class="btn btn-primaire carte-salle-cta" href="<?= url('/reserver?salle=' . (int) $s['id']) ?>">
                             Demander cette salle <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>

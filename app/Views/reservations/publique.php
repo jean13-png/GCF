@@ -24,10 +24,11 @@
                 <div class="form-grille">
                     <div class="entiere">
                         <label for="salle_id">Salle souhaitée <span class="obligatoire">*</span></label>
+                        <?php $salleSelectionnee = (int) old('salle_id') ?: (int) ($salleChoisie ?? 0); ?>
                         <select id="salle_id" name="salle_id" required>
                             <option value="">— Choisir une salle —</option>
                             <?php foreach ($salles as $s): ?>
-                                <option value="<?= (int) $s['id'] ?>" <?= (int) old('salle_id') === (int) $s['id'] ? 'selected' : '' ?>>
+                                <option value="<?= (int) $s['id'] ?>" <?= $salleSelectionnee === (int) $s['id'] ? 'selected' : '' ?>>
                                     <?= e($s['nom']) ?> · <?= (int) $s['capacite'] ?> places · <?= e($s['equipements'] ?: 'sans équipement particulier') ?>
                                 </option>
                             <?php endforeach; ?>

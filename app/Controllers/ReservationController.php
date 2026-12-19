@@ -41,8 +41,10 @@ final class ReservationController
     public function formPublique(): void
     {
         view('reservations/publique', [
-            'salles' => Salle::actives(),
-            'dispo'  => self::consommerPropositions(),
+            'salles'       => Salle::actives(),
+            'dispo'        => self::consommerPropositions(),
+            // Salle choisie sur « Nos salles » (lien /reserver?salle=ID) : présélectionnée.
+            'salleChoisie' => (int) ($_GET['salle'] ?? 0),
         ]);
     }
 

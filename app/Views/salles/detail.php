@@ -43,7 +43,7 @@ $equipements = array_filter(array_map('trim', explode(',', (string) $salle['equi
             <?php endif; ?>
         </ul>
         <div class="salle-detail-actions">
-            <a class="btn btn-primaire" href="<?= url('/reserver') ?>">Demander cette salle <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primaire" href="<?= url('/reserver?salle=' . (int) $salle['id']) ?>">Demander cette salle <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </div>
 </div>

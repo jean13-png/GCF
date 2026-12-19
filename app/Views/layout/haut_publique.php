@@ -52,7 +52,6 @@ $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
                     <a href="<?= url('/contact') ?>"<?= $routeActive('/contact') ?>>Contact</a>
                 </div>
                 <div class="menu-public-actions">
-                    <a class="btn btn-discret" href="<?= url('/login') ?>">Espace personnel</a>
                     <a class="btn btn-primaire" href="<?= url('/inscription') ?>">S'inscrire</a>
                 </div>
             </nav>
