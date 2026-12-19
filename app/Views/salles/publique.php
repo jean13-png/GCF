@@ -1,4 +1,4 @@
-<?php $titrePage = 'Nos salles'; $descPage = "Les salles du centre de formation : capacités, équipements, tarifs horaires et disponibilités en temps réel pour préparer votre réservation."; ?>
+<?php use App\Models\SallePhoto; $titrePage = 'Nos salles'; $descPage = "Les salles du centre de formation : capacités, équipements, tarifs horaires et disponibilités en temps réel pour préparer votre réservation."; ?>
 <?php require dirname(__DIR__) . '/layout/haut_publique.php'; ?>
 
 <div class="conteneur page-publique page-publique-large">
@@ -38,6 +38,7 @@
         <?php foreach ($salles as $i => $s): ?>
             <?php
             $image = $imagesChoisies[$i] ?? 'salle-formation.jpg';
+            $photosSalle = $photos[(int) $s['id']] ?? [];
             $altMap = [
                 'salle-conference.jpg'    => 'Salle de conférence avec chaises et table en bois',
                 'salle-formation.jpg'     => 'Salle de formation spacieuse avec tables et chaises',
@@ -49,7 +50,11 @@
             ?>
             <article class="carte-salle reveal">
                 <div class="carte-salle-visuel">
-                    <img src="<?= asset('img/' . $image) ?>" alt="<?= e($altMap[$image] ?? 'Salle du centre') ?>" loading="lazy" decoding="async" width="900" height="675">
+                    <?php if ($photosSalle !== []): ?>
+                        <img src="<?= e(SallePhoto::url($photosSalle[0]['fichier'])) ?>" alt="<?= e('Salle ' . $s['nom']) ?>" loading="lazy" decoding="async" width="900" height="675">
+                    <?php else: ?>
+                        <img src="<?= asset('img/' . $image) ?>" alt="<?= e($altMap[$image] ?? 'Salle du centre') ?>" loading="lazy" decoding="async" width="900" height="675">
+                    <?php endif; ?>
                 </div>
                 <div class="carte-salle-corps">
                     <div class="carte-salle-entete">
@@ -78,9 +83,14 @@
                             </li>
                         <?php endif; ?>
                     </ul>
-                    <a class="btn btn-primaire carte-salle-cta" href="<?= url('/reserver') ?>">
-                        Demander cette salle <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
+                    <div class="carte-salle-actions">
+                        <a class="btn btn-discret carte-salle-cta" href="<?= url('/nos-salles/salle/' . (int) $s['id']) ?>">
+                            <i class="fas fa-images" aria-hidden="true"></i> Voir les détails et les photos
+                        </a>
+                        <a class="btn btn-primaire carte-salle-cta" href="<?= url('/reserver') ?>">
+                            Demander cette salle <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
             </article>
         <?php endforeach; ?>

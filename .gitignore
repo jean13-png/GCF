@@ -3,3 +3,5 @@ logs/
 *.log
 vendor/
 .DS_Store
+# Photos envoyées par l'administration (contenu, pas du code)
+public/uploads/

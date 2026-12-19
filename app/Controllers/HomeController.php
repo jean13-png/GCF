@@ -1,8 +1,10 @@
 <?php
 namespace App\Controllers;
 
+use App\Core\Router;
 use App\Models\Formation;
 use App\Models\Salle;
+use App\Models\SallePhoto;
 use App\Models\SessionFormation;
 use App\Models\User;
 
@@ -45,8 +47,23 @@ final class HomeController
      */
     public function salles(): void
     {
+        $salles = Salle::actives();
         view('salles/publique', [
-            'salles' => Salle::actives(),
+            'salles'  => $salles,
+            'photos'  => SallePhoto::pourSalles(array_map(static fn (array $s): int => (int) $s['id'], $salles)),
+        ]);
+    }
+
+    /** Page publique d'une salle : détails et toutes ses photos. Salle en maintenance ou inconnue : 404. */
+    public function salleDetail(string $id): void
+    {
+        $salle = Salle::trouver((int) $id);
+        if ($salle === null || (int) $salle['maintenance'] === 1) {
+            Router::pageErreur(404, 'Salle introuvable', 'Cette salle n\'existe pas ou n\'est plus proposée à la réservation.');
+        }
+        view('salles/detail', [
+            'salle'  => $salle,
+            'photos' => SallePhoto::lister((int) $salle['id']),
         ]);
     }
 

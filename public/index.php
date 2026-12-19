@@ -40,6 +40,7 @@ $router = new App\Core\Router();
 // ── Accueil et pages publiques ─────────────────────────────────────
 $router->get('/', [HomeController::class, 'accueil']);
 $router->get('/nos-salles', [HomeController::class, 'salles']);
+$router->get('/nos-salles/salle/{id}', [HomeController::class, 'salleDetail']);
 $router->get('/comment-ca-marche', [HomeController::class, 'commentCaMarche']);
 $router->get('/catalogue', [HomeController::class, 'catalogue']);
 $router->get('/contact', [ContactController::class, 'publique']);
