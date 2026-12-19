@@ -9,8 +9,8 @@ $routeActive = static function (string $route) use ($cheminCourant): string {
 };
 
 // Référencement : titre, description et URL canonique de la page publique.
-$descSeo = $descPage ?? 'Centre de formation dans le numérique : catalogue de formations, inscription en ligne et réservation de salles équipées.';
-$titreSeo = isset($titrePage) ? $titrePage . ' · Centre de formation' : 'Centre de formation numérique : formations et réservation de salles';
+$descSeo = $descPage ?? 'Formations en informatique et réservation de salles équipées à l\'ONG-GAS : catalogue, inscription en ligne et demande de salle.';
+$titreSeo = isset($titrePage) ? $titrePage . ' · Formations & Réservations' : 'Formations & Réservations : formations et réservation de salles, ONG-GAS';
 $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
 ?>
 <!DOCTYPE html>
@@ -22,7 +22,7 @@ $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
 <title><?= e($titreSeo) ?></title>
 <link rel="canonical" href="<?= e($urlSeo) ?>">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Centre de formation">
+<meta property="og:site_name" content="Formations &amp; Réservations">
 <meta property="og:title" content="<?= e($titreSeo) ?>">
 <meta property="og:description" content="<?= e($descSeo) ?>">
 <meta property="og:url" content="<?= e($urlSeo) ?>">
@@ -39,8 +39,8 @@ $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
     <header class="navbar-publique">
         <div class="conteneur navbar-inner">
             <a class="marque" href="<?= url('/') ?>">
-                <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
-                <span class="marque-texte">Centre de<br>Formation</span>
+                <img class="logo" src="<?= asset('img/logo-gcf.png') ?>" alt="" width="46" height="46">
+                <span class="marque-texte">Formations<br>&amp; Réservations</span>
             </a>
 
             <nav class="menu-public" aria-label="Navigation du site">

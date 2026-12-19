@@ -5,8 +5,8 @@
         <div class="conteneur footer-colonnes">
             <div class="footer-col">
                 <a class="marque" href="<?= url('/') ?>">
-                    <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
-                    <span class="marque-texte">Centre de<br>Formation</span>
+                    <img class="logo" src="<?= asset('img/logo-gcf.png') ?>" alt="" width="46" height="46">
+                    <span class="marque-texte">Formations<br>&amp; Réservations</span>
                 </a>
                 <p class="footer-pitch">
                     Votre plateforme de formation dans le numérique et de réservation de salles :
@@ -49,7 +49,7 @@
         </div>
         <div class="footer-bas">
             <div class="conteneur footer-bas-inner">
-                <span>© <?= date('Y') ?> Centre de formation · ONG Global Actions Solidarité. Tous droits réservés.</span>
+                <span>© <?= date('Y') ?> Formations &amp; Réservations · ONG Global Actions Solidarité. Tous droits réservés.</span>
                 <a href="<?= url('/login') ?>">Connexion</a>
             </div>
         </div>

@@ -1,4 +1,4 @@
-<?php $descPage = "Centre de formation numérique de l'ONG-GAS : formations en informatique pour tous les niveaux, inscription en ligne et réservation de salles équipées."; ?>
+<?php $descPage = "Formations & Réservations de l'ONG-GAS : formations en informatique pour tous les niveaux, inscription en ligne et réservation de salles équipées."; ?>
 <?php require dirname(__DIR__) . '/layout/haut_publique.php'; ?>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -10,7 +10,7 @@
     <div class="conteneur accueil-hero-contenu">
         <span class="accueil-badge">
             <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-            Centre de formation professionnelle
+            Formations et réservation de salles
         </span>
         <h1>Apprendre le numérique,<br>bâtir son avenir.</h1>
         <p class="accueil-hero-texte">
@@ -248,9 +248,9 @@
 {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "name": "Centre de formation",
-  "alternateName": ["GCF", "Centre de formation ONG-GAS"],
-  "description": "Centre de formation professionnelle dans le numérique : catalogue de formations, inscription en ligne et réservation de salles équipées.",
+  "name": "Formations & Réservations",
+  "alternateName": ["GCF", "Formations et Réservations ONG-GAS"],
+  "description": "Formations en informatique et réservation de salles équipées à l'ONG-GAS : catalogue, inscription en ligne et demande de salle.",
   "url": "https://planninggaspipt.com",
   "image": "https://planninggaspipt.com/public/assets/img/og-gcf.png",
   "telephone": "+229 01 46 46 66 56",

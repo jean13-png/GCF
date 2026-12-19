@@ -76,7 +76,7 @@ final class Mailer
         return '<!DOCTYPE html><html lang="fr"><body style="margin:0;background:#f4f6fb;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#222;">'
             . '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,30,80,.10);">'
             . '<div style="background:#1c2b6b;color:#fff;padding:20px 28px;"><div style="font-size:20px;font-weight:bold;">' . $nom . '</div>'
-            . '<div style="font-size:13px;opacity:.85;">Plateforme de gestion du centre de formation</div></div>'
+            . '<div style="font-size:13px;opacity:.85;">Plateforme Formations &amp; Réservations, ONG-GAS</div></div>'
             . '<div style="padding:28px;"><h2 style="margin:0 0 14px;font-size:18px;color:#1c2b6b;">' . e($sujet) . '</h2>'
             . '<div style="font-size:14px;line-height:1.7;">' . $contenu . '</div></div>'
             . '<div style="padding:16px 28px;background:#f8f9fc;font-size:12px;color:#8892a8;">'

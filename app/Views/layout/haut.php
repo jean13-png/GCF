@@ -26,7 +26,7 @@ $actif = static function (string $route) use ($cheminCourant): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($titrePage ?? 'Accueil') ?> · Centre de formation</title>
+<title><?= e($titrePage ?? 'Accueil') ?> · Formations &amp; Réservations</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>
@@ -35,8 +35,8 @@ $actif = static function (string $route) use ($cheminCourant): string {
 
     <nav class="sidebar" aria-label="Navigation principale">
         <div class="sidebar-marque">
-            <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
-            <h1>Centre de formation</h1>
+            <img class="logo" src="<?= asset('img/logo-gcf.png') ?>" alt="" width="46" height="46">
+            <h1>Formations &amp; Réservations</h1>
             <p>Gestion · Salles · Formations</p>
         </div>
         <div class="sidebar-nav">
@@ -84,7 +84,7 @@ $actif = static function (string $route) use ($cheminCourant): string {
                 <a href="<?= url('/mon-profil') ?>"<?= $actif('/mon-profil') ?>><span class="ic"><i class="fas fa-user"></i></span> Mon profil</a>
             <?php endif; ?>
         </div>
-        <div class="sidebar-pied">Centre de formation · ONG-GAS</div>
+        <div class="sidebar-pied">Formations &amp; Réservations · ONG-GAS</div>
     </nav>
 
     <div class="voile"></div>
