@@ -159,7 +159,7 @@ final class PlanningController
             $salles[] = [
                 'id'          => (int) $s['id'],
                 'nom'         => $s['nom'],
-                'site'        => $s['site'] ?: 'Cotonou',
+                'site'        => $s['site'] ?: 'Sans site',
                 'capacite'    => (int) $s['capacite'],
                 'maintenance' => (int) $s['maintenance'] === 1,
             ];

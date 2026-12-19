@@ -60,16 +60,8 @@ a:hover { text-decoration: underline; }
 }
 
 .sidebar-marque .logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    background: var(--rouge);
-    color: #fff;
-    font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 0.5px;
+    display: block;
+    width: 44px; height: 44px;
 }
 
 .sidebar-marque h1 {
@@ -206,11 +198,7 @@ a:hover { text-decoration: underline; }
 .marque { display: flex; align-items: center; gap: 12px; text-decoration: none !important; }
 .marque .logo {
     width: 46px; height: 46px;
-    border-radius: 13px;
-    background: var(--rouge);
-    color: #fff;
-    display: grid; place-items: center;
-    font-size: 15px; font-weight: 800; letter-spacing: .5px;
+    display: block;
     flex-shrink: 0;
 }
 .marque-texte { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }

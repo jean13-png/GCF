@@ -5,7 +5,7 @@
         <div class="conteneur footer-colonnes">
             <div class="footer-col">
                 <a class="marque" href="<?= url('/') ?>">
-                    <span class="logo">CF</span>
+                    <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
                     <span class="marque-texte">Centre de<br>Formation</span>
                 </a>
                 <p class="footer-pitch">
@@ -36,10 +36,6 @@
             <div class="footer-col footer-contact" id="contact">
                 <h4>Nous contacter</h4>
                 <ul>
-                    <li>
-                        <i class="fas fa-location-dot" aria-hidden="true"></i>
-                        <span>Cotonou, quartier Akpakpa<br>à proximité de la zone industrielle</span>
-                    </li>
                     <li>
                         <i class="fas fa-phone" aria-hidden="true"></i>
                         <a href="tel:+2290146466656">+229 01 46 46 66 56</a>

@@ -28,7 +28,7 @@ CREATE TABLE users (
 CREATE TABLE salles (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     nom           VARCHAR(120) NOT NULL,
-    site          VARCHAR(100) NOT NULL DEFAULT 'Cotonou',
+    site          VARCHAR(100) NOT NULL DEFAULT '',
     capacite      INT          NOT NULL DEFAULT 20,
     equipements   VARCHAR(255) DEFAULT NULL,
     localisation  VARCHAR(120) DEFAULT NULL,

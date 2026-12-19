@@ -9,8 +9,8 @@ $routeActive = static function (string $route) use ($cheminCourant): string {
 };
 
 // Référencement : titre, description et URL canonique de la page publique.
-$descSeo = $descPage ?? 'Centre de formation dans le numérique : catalogue de formations, inscription en ligne et réservation de salles équipées à Cotonou.';
-$titreSeo = isset($titrePage) ? $titrePage . ' · Centre de formation' : 'Centre de formation numérique à Cotonou : formations et réservation de salles';
+$descSeo = $descPage ?? 'Centre de formation dans le numérique : catalogue de formations, inscription en ligne et réservation de salles équipées.';
+$titreSeo = isset($titrePage) ? $titrePage . ' · Centre de formation' : 'Centre de formation numérique : formations et réservation de salles';
 $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
 ?>
 <!DOCTYPE html>
@@ -39,7 +39,7 @@ $urlSeo = 'https://planninggaspipt.com' . $cheminCourant;
     <header class="navbar-publique">
         <div class="conteneur navbar-inner">
             <a class="marque" href="<?= url('/') ?>">
-                <span class="logo">CF</span>
+                <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
                 <span class="marque-texte">Centre de<br>Formation</span>
             </a>
 

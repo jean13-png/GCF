@@ -74,7 +74,7 @@
             for (var i = 0; i < salles.length; i++) {
                 if (String(salles[i].id) === String(r.salle_id)) { return salles[i].site; }
             }
-            return 'Cotonou';
+            return 'Sans site';
         }
 
         var structure = { mode: mode, groupes: [] };

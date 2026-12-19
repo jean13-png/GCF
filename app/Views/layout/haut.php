@@ -35,7 +35,7 @@ $actif = static function (string $route) use ($cheminCourant): string {
 
     <nav class="sidebar" aria-label="Navigation principale">
         <div class="sidebar-marque">
-            <span class="logo">CF</span>
+            <img class="logo" src="<?= asset('img/logo-gcf.svg') ?>" alt="" width="46" height="46">
             <h1>Centre de formation</h1>
             <p>Gestion · Salles · Formations</p>
         </div>

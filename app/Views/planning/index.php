@@ -53,7 +53,7 @@ $planningData = [
     'peutGerer'=> $peutGerer,
     'organisateurDefaut' => trim(($utilisateur['prenom'] ?? '') . ' ' . ($utilisateur['nom'] ?? '')),
     'salles'   => array_map(static function (array $s) {
-        return ['id' => (int) $s['id'], 'nom' => $s['nom'], 'site' => $s['site'] ?: 'Cotonou',
+        return ['id' => (int) $s['id'], 'nom' => $s['nom'], 'site' => $s['site'] ?: 'Sans site',
                 'capacite' => (int) $s['capacite'], 'maintenance' => (int) $s['maintenance'] === 1];
     }, $salles),
     'formateurs' => array_map(static function (array $f) {

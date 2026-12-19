@@ -123,23 +123,59 @@ final class ReservationController
         $id = Reservation::creer($_POST);
         Auth::journaliser('RESERVATION_CREEE', 'Réservation #' . $id . ' · ' . $_POST['evenement']);
 
-        // Notification des gestionnaires par e-mail
-        foreach (User::gestionnaires() as $gestionnaire) {
-            Mailer::envoyer(
-                $gestionnaire['email'],
-                'Nouvelle demande de réservation à valider',
-                '<p>Bonjour ' . e($gestionnaire['prenom']) . ',</p>'
-                . '<p>Une nouvelle demande de réservation attend votre validation :</p>'
-                . '<ul><li><strong>Salle :</strong> ' . e($salle['nom']) . '</li>'
-                . '<li><strong>Événement :</strong> ' . e($_POST['evenement']) . '</li>'
-                . '<li><strong>Demandeur :</strong> ' . e($_POST['demandeur_nom']) . '</li>'
-                . '<li><strong>Date :</strong> ' . e(format_date_fr($_POST['date_reservation'])) . ' de ' . e($_POST['heure_debut']) . ' à ' . e($_POST['heure_fin']) . '</li></ul>'
-                . Mailer::bouton(url('/login'), 'Examiner la demande')
-            );
-        }
+        // Accusé de réception au demandeur, puis notification de l'équipe (gestionnaires + adresse de l'ONG).
+        $this->accuserReception($_POST, $salle, $id);
+        $this->notifierEquipe($_POST, $salle, $id);
 
         Flash::set('succes', 'Votre demande est enregistrée et passe « En attente » : le gestionnaire va l\'examiner et vous répondre par e-mail.');
         redirect($retour);
+    }
+
+    /** Accusé de réception envoyé au demandeur dès l'enregistrement. */
+    private function accuserReception(array $donnees, array $salle, int $id): void
+    {
+        $dateTexte = format_date_fr($donnees['date_reservation']) . ' de ' . format_heure($donnees['heure_debut']) . ' à ' . format_heure($donnees['heure_fin']);
+        $corps = '<p>Bonjour ' . e($donnees['demandeur_nom']) . ',</p>'
+            . '<p>Nous avons bien reçu votre demande de réservation. Merci pour votre confiance.</p>'
+            . '<ul><li><strong>Référence :</strong> #' . $id . '</li>'
+            . '<li><strong>Événement :</strong> ' . e($donnees['evenement']) . '</li>'
+            . '<li><strong>Salle :</strong> ' . e($salle['nom']) . '</li>'
+            . '<li><strong>Date :</strong> ' . e($dateTexte) . '</li></ul>'
+            . '<p><strong>Statut : en attente de validation.</strong> La salle n\'est pas encore réservée. '
+            . 'Vous recevrez un e-mail dès que le gestionnaire aura confirmé ou refusé votre demande.</p>';
+        Mailer::envoyer($donnees['demandeur_email'], 'Accusé de réception de votre demande de réservation', $corps);
+    }
+
+    /** Notification immédiate : chaque gestionnaire actif et l'adresse officielle de l'ONG. */
+    private function notifierEquipe(array $donnees, array $salle, int $id): void
+    {
+        $destinataires = [];
+        foreach (User::gestionnaires() as $gestionnaire) {
+            $destinataires[strtolower($gestionnaire['email'])] = [$gestionnaire['email'], $gestionnaire['prenom']];
+        }
+        $adresseOng = config('notifications.ong_email');
+        if (is_string($adresseOng) && $adresseOng !== '' && !isset($destinataires[strtolower($adresseOng)])) {
+            $destinataires[strtolower($adresseOng)] = [$adresseOng, null];
+        }
+
+        $contact = e($donnees['demandeur_email'])
+            . (!empty($donnees['demandeur_telephone']) ? ' · ' . e($donnees['demandeur_telephone']) : '');
+
+        foreach ($destinataires as [$email, $prenom]) {
+            Mailer::envoyer(
+                $email,
+                'Nouvelle demande de réservation à valider',
+                '<p>Bonjour' . ($prenom ? ' ' . e($prenom) : '') . ',</p>'
+                . '<p>Une nouvelle demande de réservation attend votre validation :</p>'
+                . '<ul><li><strong>Référence :</strong> #' . $id . '</li>'
+                . '<li><strong>Salle :</strong> ' . e($salle['nom']) . '</li>'
+                . '<li><strong>Événement :</strong> ' . e($donnees['evenement']) . '</li>'
+                . '<li><strong>Demandeur :</strong> ' . e($donnees['demandeur_nom']) . '</li>'
+                . '<li><strong>Contact :</strong> ' . $contact . '</li>'
+                . '<li><strong>Date :</strong> ' . e(format_date_fr($donnees['date_reservation'])) . ' de ' . e(format_heure($donnees['heure_debut'])) . ' à ' . e(format_heure($donnees['heure_fin'])) . '</li></ul>'
+                . Mailer::bouton(url('/login'), 'Examiner la demande')
+            );
+        }
     }
 
     /** Le gestionnaire coche : valider, refuser, occuper, libérer, annuler. */

@@ -23,7 +23,7 @@ return [
         'port'    => '3306',
         'name'    => 'gcf',
         'user'    => 'root',
-        'pass'    => '632562',
+        'pass'    => '', // Renseigné dans config/config.local.php (fichier non suivi par Git)
         'charset' => 'utf8mb4',
     ],
     'mail' => [
@@ -32,6 +32,10 @@ return [
         'driver'    => 'log',
         'from'      => 'contact@centredesformation.bj',
         'from_name' => 'Centre de formation',
+    ],
+    // Adresse officielle de l'ONG : elle reçoit une notification à chaque nouvelle demande.
+    'notifications' => [
+        'ong_email' => 'infos@ongglobalactionsolidarite.com',
     ],
     'planning' => [
         // Plage horaire affichée dans les grilles du planning ( configurable ).

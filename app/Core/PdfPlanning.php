@@ -188,7 +188,7 @@ final class PdfPlanning
 
         $this->texte(self::MARGE, $this->curseur, (string) $salle['nom'], 15, true, self::INK);
         $this->curseur += 22;
-        $meta = 'Site : ' . ($salle['site'] ?: 'Cotonou') . '  ·  Capacité : ' . (int) $salle['capacite'] . ' personnes  ·  '
+        $meta = ($salle['site'] ? 'Site : ' . $salle['site'] . '  ·  ' : '') . 'Capacité : ' . (int) $salle['capacite'] . ' personnes  ·  '
               . ((int) $salle['maintenance'] === 1 ? 'En maintenance' : 'Disponible');
         $this->texte(self::MARGE, $this->curseur, $meta, 9, false, self::GRIS);
         $this->curseur += 16;

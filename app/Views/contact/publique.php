@@ -1,4 +1,4 @@
-<?php $titrePage = 'Contact'; $descPage = "Contacter le centre de formation : adresse à Cotonou (quartier Akpakpa), téléphone et formulaire en ligne pour toute question."; ?>
+<?php $titrePage = 'Contact'; $descPage = "Contacter le centre de formation : téléphone, e-mail et formulaire en ligne pour toute question."; ?>
 <?php require dirname(__DIR__) . '/layout/haut_publique.php'; ?>
 
 <div class="conteneur page-publique contact-grille">
@@ -19,13 +19,6 @@
                 <div>
                     <strong>Téléphone</strong>
                     <a href="tel:+2290146466656">+229 01 46 46 66 56</a>
-                </div>
-            </li>
-            <li class="contact-fiche">
-                <span class="contact-fiche-ic"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                <div>
-                    <strong>Adresse</strong>
-                    <span>Cotonou, quartier Akpakpa<br>à proximité de la zone industrielle</span>
                 </div>
             </li>
             <li class="contact-fiche">

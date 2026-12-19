@@ -1,4 +1,4 @@
-<?php $descPage = "Centre de formation numérique de l'ONG-GAS à Cotonou (Akpakpa) : formations en informatique pour tous les niveaux, inscription en ligne et réservation de salles équipées."; ?>
+<?php $descPage = "Centre de formation numérique de l'ONG-GAS : formations en informatique pour tous les niveaux, inscription en ligne et réservation de salles équipées."; ?>
 <?php require dirname(__DIR__) . '/layout/haut_publique.php'; ?>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -9,8 +9,8 @@
     <div class="accueil-hero-voile" aria-hidden="true"></div>
     <div class="conteneur accueil-hero-contenu">
         <span class="accueil-badge">
-            <i class="fas fa-location-dot" aria-hidden="true"></i>
-            Centre de formation professionnelle · Cotonou
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            Centre de formation professionnelle
         </span>
         <h1>Apprendre le numérique,<br>bâtir son avenir.</h1>
         <p class="accueil-hero-texte">
@@ -293,8 +293,7 @@
   "url": "https://planninggaspipt.com",
   "image": "https://planninggaspipt.com/public/assets/img/og-gcf.png",
   "telephone": "+229 01 46 46 66 56",
-  "address": { "@type": "PostalAddress", "streetAddress": "Quartier Akpakpa", "addressLocality": "Cotonou", "addressCountry": "BJ" },
-  "areaServed": "Cotonou"
+  "address": { "@type": "PostalAddress", "addressCountry": "BJ" }
 }
 </script>
 
