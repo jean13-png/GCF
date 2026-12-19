@@ -69,7 +69,7 @@
                     <ul class="carte-salle-details">
                         <li>
                             <i class="fas fa-location-dot" aria-hidden="true"></i>
-                            <?= e($s['localisation'] ?: 'Centre de formation') ?>
+                            <?= e($s['localisation'] ?: 'Lieu précisé à la réservation') ?>
                         </li>
                         <?php if (!empty($s['tarif_horaire'])): ?>
                             <li>
