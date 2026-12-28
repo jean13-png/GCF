@@ -29,9 +29,15 @@ return [
     'mail' => [
         // 'log'  : les e-mails sont journalisés dans la base (idéal en local / démo)
         // 'mail' : envoi réel via la fonction mail() de PHP (hébergement configuré)
-        'driver'    => 'log',
-        'from'      => 'contact@centredesformation.bj',
+        'driver'    => 'smtp',
+        'from'      => 'onggasinfos@ongglobalactionsolidarite.com',
         'from_name' => 'Centre de formation',
+        // SMTP Hostinger (boîte onggasinfos). Mot de passe lu dans /etc/gcf/smtp_pass (hors dépôt).
+        'host'      => 'smtp.hostinger.com',
+        'port'      => 465,
+        'securite'  => 'smtps',
+        'user'      => 'onggasinfos@ongglobalactionsolidarite.com',
+        'pass'      => trim((string) @file_get_contents('/etc/gcf/smtp_pass')),
     ],
     // Adresse officielle de l'ONG : elle reçoit une notification à chaque nouvelle demande.
     'notifications' => [
