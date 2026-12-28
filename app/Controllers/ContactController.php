@@ -115,6 +115,11 @@ final class ContactController
     private function notifierAdministrateurs(array $m): void
     {
         $destinataires = MessageContact::emailsAdministrateurs();
+        // Notification à l'ONG (boîte officielle), en plus des administrateurs
+        $adresseOng = config('notifications.ong_email');
+        if (is_string($adresseOng) && $adresseOng !== '' && !in_array(strtolower($adresseOng), array_map('strtolower', $destinataires), true)) {
+            $destinataires[] = $adresseOng;
+        }
         if ($destinataires === []) {
             return;
         }
