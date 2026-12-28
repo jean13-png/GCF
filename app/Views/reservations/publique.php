@@ -1,5 +1,6 @@
 <?php $titrePage = 'Réserver une salle'; $descPage = "Réserver une salle équipée : consultez les disponibilités en temps réel et envoyez votre demande en ligne, avec confirmation par e-mail."; ?>
 <?php require dirname(__DIR__) . '/layout/haut_publique.php'; ?>
+<?php use App\Core\Pays; ?>
 
 <div class="conteneur page-publique">
     <div class="entete-page-publique">
@@ -28,7 +29,7 @@
                         <select id="salle_id" name="salle_id" required>
                             <option value="">— Choisir une salle —</option>
                             <?php foreach ($salles as $s): ?>
-                                <option value="<?= (int) $s['id'] ?>" <?= $salleSelectionnee === (int) $s['id'] ? 'selected' : '' ?>>
+                                <option value="<?= (int) $s['id'] ?>" data-tarif="<?= $s['tarif_horaire'] !== null ? e((float) $s['tarif_horaire']) : '' ?>" <?= $salleSelectionnee === (int) $s['id'] ? 'selected' : '' ?>>
                                     <?= e($s['nom']) ?> · <?= (int) $s['capacite'] ?> places · <?= e($s['equipements'] ?: 'sans équipement particulier') ?>
                                 </option>
                             <?php endforeach; ?>
@@ -84,6 +85,22 @@
                         <input type="text" id="demandeur_telephone" name="demandeur_telephone" maxlength="30"
                                value="<?= e(old('demandeur_telephone')) ?>" placeholder="+229 ...">
                     </div>
+                    <div>
+                        <label for="pays">Pays <span class="obligatoire">*</span></label>
+                        <select id="pays" name="pays" required>
+                            <option value="">— Choisir votre pays —</option>
+                            <?php foreach (Pays::liste() as $code => $nomPays): ?>
+                                <option value="<?= e($code) ?>" <?= old('pays') === $code ? 'selected' : '' ?>><?= e($nomPays) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="aide-champ">Il détermine le mode de paiement proposé après votre demande.</div>
+                    </div>
+                </div>
+
+                <div id="estimation-montant" class="encart-info" style="margin:18px 0 0;display:none;">
+                    <strong>Montant estimé :</strong> <span id="estimation-valeur"></span>
+                    <div class="aide-champ" id="estimation-detail"></div>
+                    <div class="aide-champ">Calcul : tarif horaire de la salle × durée, la durée étant arrondie au quart d'heure supérieur.</div>
                 </div>
 
                 <div class="encart-info" style="margin:18px 0 0;">
@@ -99,5 +116,42 @@
         </div>
     <?php endif; ?>
 </div>
+
+<script>
+(function () {
+    var salle = document.getElementById('salle_id');
+    var debut = document.getElementById('heure_debut');
+    var fin = document.getElementById('heure_fin');
+    var boite = document.getElementById('estimation-montant');
+    if (!salle || !debut || !fin || !boite) { return; }
+    function minutes(v) {
+        var p = (v || '').split(':');
+        if (p.length < 2) { return null; }
+        return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+    }
+    function formater(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    }
+    function calculer() {
+        var opt = salle.options[salle.selectedIndex];
+        var tarif = opt ? parseFloat(opt.getAttribute('data-tarif')) : NaN;
+        var a = minutes(debut.value), b = minutes(fin.value);
+        if (isNaN(tarif) || tarif <= 0 || a === null || b === null || b <= a) {
+            boite.style.display = 'none';
+            return;
+        }
+        var quarts = Math.ceil((b - a) / 15);
+        var heures = quarts * 0.25;
+        var txtHeures = heures.toString().replace('.', ',');
+        document.getElementById('estimation-valeur').textContent = formater(tarif * heures);
+        document.getElementById('estimation-detail').textContent = txtHeures + ' h × ' + formater(tarif) + ' par heure';
+        boite.style.display = '';
+    }
+    salle.addEventListener('change', calculer);
+    debut.addEventListener('change', calculer);
+    fin.addEventListener('change', calculer);
+    calculer();
+})();
+</script>
 
 <?php require dirname(__DIR__) . '/layout/bas_publique.php'; ?>

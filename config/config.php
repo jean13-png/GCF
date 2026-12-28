@@ -43,6 +43,19 @@ return [
     'notifications' => [
         'ong_email' => 'onggasinfos@ongglobalactionsolidarite.com',
     ],
+    // Paiement des salles. La clé FedaPay n'est PAS ici : elle va dans config/config.local.php (fedapay.cle).
+    'fedapay' => [
+        'cle' => '',
+    ],
+    'paiement' => [
+        // Pays couverts par le paiement en ligne FedaPay (code ISO). Seul le Bénin est confirmé
+        // sur la page tarifaire officielle. Ajouter un pays ici seulement après vérification.
+        'fedapay_pays' => ['BJ'],
+        // 'live' ou 'sandbox' (test FedaPay).
+        'fedapay_env' => 'live',
+        // Captures de paiement : hors de la racine web (nginx sert /var/www/gcf), jamais publiques.
+        'dossier_preuves' => '/var/lib/gcf/paiements',
+    ],
     'planning' => [
         // Plage horaire affichée dans les grilles du planning ( configurable ).
         'ouverture' => 6,

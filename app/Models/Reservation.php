@@ -60,14 +60,104 @@ final class Reservation
     public static function creer(array $d): int
     {
         $id = Database::insert(
-            'INSERT INTO reservations (salle_id, demandeur_nom, demandeur_organisation, demandeur_email, demandeur_telephone, evenement, date_reservation, heure_debut, heure_fin, nb_personnes, statut)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "EN_ATTENTE")',
+            'INSERT INTO reservations (salle_id, demandeur_nom, demandeur_organisation, demandeur_email, demandeur_telephone,
+                                       pays, evenement, date_reservation, heure_debut, heure_fin, nb_personnes,
+                                       statut, montant_total, duree_facturee, paiement_mode, paiement_statut, jeton_suivi)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "EN_ATTENTE", ?, ?, ?, ?, ?)',
             [$d['salle_id'], $d['demandeur_nom'], $d['demandeur_organisation'] ?: null, $d['demandeur_email'] ?: null,
-             $d['demandeur_telephone'] ?: null, $d['evenement'], $d['date_reservation'], $d['heure_debut'], $d['heure_fin'],
-             $d['nb_personnes'] !== '' ? (int) $d['nb_personnes'] : null]
+             $d['demandeur_telephone'] ?: null, $d['pays'] ?? null, $d['evenement'], $d['date_reservation'], $d['heure_debut'], $d['heure_fin'],
+             $d['nb_personnes'] !== '' ? (int) $d['nb_personnes'] : null,
+             $d['montant_total'] ?? null, $d['duree_facturee'] ?? null, $d['paiement_mode'] ?? null,
+             $d['paiement_statut'] ?? 'NON_REQUIS', $d['jeton_suivi'] ?? null]
         );
         self::journaliserEvent($id, 'EN_ATTENTE', 'Demande déposée');
         return $id;
+    }
+
+    /** Réservation dont le lien de suivi (jeton personnel) est fourni. */
+    public static function trouverParJeton(string $jeton): ?array
+    {
+        if (!preg_match('/^[a-f0-9]{64}$/', $jeton)) {
+            return null;
+        }
+        return Database::selectOne(
+            'SELECT r.*, s.nom AS salle_nom FROM reservations r JOIN salles s ON s.id = r.salle_id WHERE r.jeton_suivi = ?',
+            [$jeton]
+        );
+    }
+
+    /** Mise à jour des seuls champs de paiement autorisés. */
+    public static function majPaiement(int $id, array $champs): void
+    {
+        $autorises = ['paiement_statut', 'paiement_methode', 'paiement_mode', 'fedapay_id', 'paiement_valide_par',
+                      'paiement_valide_le', 'paiement_note', 'montant_total', 'duree_facturee'];
+        $sets = [];
+        $params = [];
+        foreach ($champs as $colonne => $valeur) {
+            if (!in_array($colonne, $autorises, true)) {
+                throw new \InvalidArgumentException('Champ de paiement non autorisé : ' . $colonne);
+            }
+            $sets[] = $colonne . ' = ?';
+            $params[] = $valeur;
+        }
+        if ($sets === []) {
+            return;
+        }
+        $params[] = $id;
+        Database::execute('UPDATE reservations SET ' . implode(', ', $sets) . ' WHERE id = ?', $params);
+    }
+
+    /** Réservations avec un montant à vérifier : dépôt envoyé, ou espèces annoncées. */
+    public static function aVerifier(): array
+    {
+        return Database::select(
+            'SELECT r.*, s.nom AS salle_nom
+             FROM reservations r JOIN salles s ON s.id = r.salle_id
+             WHERE r.montant_total IS NOT NULL
+               AND (r.paiement_statut = "EN_VERIFICATION" OR (r.paiement_statut = "A_PAYER" AND r.paiement_methode = "ESPECES"))
+             ORDER BY r.cree_le'
+        );
+    }
+
+    /** Derniers paiements (encaissés ou en attente) avec un montant. */
+    public static function paiementsRecents(int $limite = 30): array
+    {
+        return Database::select(
+            'SELECT r.*, s.nom AS salle_nom
+             FROM reservations r JOIN salles s ON s.id = r.salle_id
+             WHERE r.montant_total IS NOT NULL
+             ORDER BY COALESCE(r.paiement_valide_le, r.cree_le) DESC
+             LIMIT ' . max(1, (int) $limite)
+        );
+    }
+
+    public static function preuves(int $reservationId): array
+    {
+        return Database::select(
+            'SELECT * FROM reservation_preuves WHERE reservation_id = ? ORDER BY id',
+            [$reservationId]
+        );
+    }
+
+    public static function preuve(int $reservationId, int $preuveId): ?array
+    {
+        return Database::selectOne(
+            'SELECT * FROM reservation_preuves WHERE id = ? AND reservation_id = ?',
+            [$preuveId, $reservationId]
+        );
+    }
+
+    public static function ajouterPreuve(int $reservationId, string $fichier, string $nomOrigine): int
+    {
+        return Database::insert(
+            'INSERT INTO reservation_preuves (reservation_id, fichier, nom_origine) VALUES (?, ?, ?)',
+            [$reservationId, $fichier, mb_substr($nomOrigine, 0, 190)]
+        );
+    }
+
+    public static function nombrePreuves(int $reservationId): int
+    {
+        return (int) Database::selectOne('SELECT COUNT(*) AS n FROM reservation_preuves WHERE reservation_id = ?', [$reservationId])['n'];
     }
 
     /**

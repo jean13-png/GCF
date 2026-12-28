@@ -5,6 +5,8 @@ use App\Core\Auth;
 use App\Core\CSRF;
 use App\Core\Flash;
 use App\Core\Mailer;
+use App\Core\Pays;
+use App\Core\Paiement;
 use App\Core\Validator;
 use App\Models\Reservation;
 use App\Models\Salle;
@@ -58,12 +60,12 @@ final class ReservationController
 
     public function enregistrer(): void
     {
-        $this->traiterDemande('/reservations');
+        $this->traiterDemande('/reservations', false);
     }
 
     public function enregistrerPublique(): void
     {
-        $this->traiterDemande('/reserver');
+        $this->traiterDemande('/reserver', true);
     }
 
     /**
@@ -71,7 +73,7 @@ final class ReservationController
      * La demande naît « En attente » : la salle n'est acquise qu'après
      * validation par le gestionnaire.
      */
-    private function traiterDemande(string $retour): void
+    private function traiterDemande(string $retour, bool $publique): void
     {
         if (!CSRF::verify()) {
             Flash::set('erreur', 'Session expirée, veuillez réessayer.');
@@ -87,6 +89,9 @@ final class ReservationController
           ->apres('heure_debut', 'heure_fin', 'début', 'fin')
           ->required('demandeur_email', 'e-mail')->email('demandeur_email', 'e-mail')
           ->entier('nb_personnes', 'nombre de personnes', 0, 2000);
+        if ($publique) {
+            $v->required('pays', 'pays du demandeur')->dans('pays', 'pays du demandeur', array_keys(Pays::liste()));
+        }
 
         if ($v->echoue()) {
             Flash::set('erreur', $v->premierMessage());
@@ -122,34 +127,57 @@ final class ReservationController
             redirect($retour);
         }
 
-        $id = Reservation::creer($_POST);
+        // Montant calculé sur le tarif de la salle et la durée (quart d'heure supérieur).
+        $duree = Paiement::dureeFacturee($_POST['heure_debut'], $_POST['heure_fin']);
+        $montant = Paiement::montant($salle['tarif_horaire'] !== null ? (float) $salle['tarif_horaire'] : null, $duree);
+        $pays = $publique ? strtoupper((string) $_POST['pays']) : null;
+        $modePaiement = $montant === null ? null : ($pays !== null ? Paiement::modePourPays($pays) : Paiement::MODE_MANUEL);
+        $jeton = Paiement::jeton();
+
+        $id = Reservation::creer(array_merge($_POST, [
+            'pays'           => $pays,
+            'montant_total'  => $montant,
+            'duree_facturee' => $montant === null ? null : $duree,
+            'paiement_mode'  => $modePaiement,
+            'paiement_statut' => $montant === null ? 'NON_REQUIS' : 'A_PAYER',
+            'jeton_suivi'    => $jeton,
+        ]));
         Auth::journaliser('RESERVATION_CREEE', 'Réservation #' . $id . ' · ' . $_POST['evenement']);
 
         // Accusé de réception au demandeur, puis notification de l'équipe (gestionnaires + adresse de l'ONG).
-        $this->accuserReception($_POST, $salle, $id);
-        $this->notifierEquipe($_POST, $salle, $id);
+        $this->accuserReception($_POST, $salle, $id, $jeton, $montant, $duree);
+        $this->notifierEquipe($_POST, $salle, $id, $montant, $modePaiement);
 
+        if ($publique && $montant !== null) {
+            Flash::set('succes', 'Votre demande est enregistrée (référence #' . $id . '). Réglez maintenant ' . format_fcfa($montant) . ' pour que le gestionnaire puisse la confirmer.');
+            redirect('/reserver/suivi/' . $jeton);
+        }
         Flash::set('succes', 'Votre demande est enregistrée et passe « En attente » : le gestionnaire va l\'examiner et vous répondre par e-mail.');
         redirect($retour);
     }
 
-    /** Accusé de réception envoyé au demandeur dès l'enregistrement. */
-    private function accuserReception(array $donnees, array $salle, int $id): void
+    /** Accusé de réception envoyé au demandeur dès l'enregistrement, avec le lien de suivi et le montant. */
+    private function accuserReception(array $donnees, array $salle, int $id, string $jeton, ?int $montant, float $duree): void
     {
         $dateTexte = format_date_fr($donnees['date_reservation']) . ' de ' . format_heure($donnees['heure_debut']) . ' à ' . format_heure($donnees['heure_fin']);
+        $paiement = $montant === null
+            ? ''
+            : '<li><strong>Montant :</strong> ' . e(format_fcfa($montant)) . ' (' . e(rtrim(rtrim(number_format($duree, 2, ',', ''), '0'), ',')) . ' h)</li>';
         $corps = '<p>Bonjour ' . e($donnees['demandeur_nom']) . ',</p>'
             . '<p>Nous avons bien reçu votre demande de réservation. Merci pour votre confiance.</p>'
             . '<ul><li><strong>Référence :</strong> #' . $id . '</li>'
             . '<li><strong>Événement :</strong> ' . e($donnees['evenement']) . '</li>'
             . '<li><strong>Salle :</strong> ' . e($salle['nom']) . '</li>'
-            . '<li><strong>Date :</strong> ' . e($dateTexte) . '</li></ul>'
+            . '<li><strong>Date :</strong> ' . e($dateTexte) . '</li>' . $paiement . '</ul>'
             . '<p><strong>Statut : en attente de validation.</strong> La salle n\'est pas encore réservée. '
-            . 'Vous recevrez un e-mail dès que le gestionnaire aura confirmé ou refusé votre demande.</p>';
+            . 'Vous recevrez un e-mail dès que le gestionnaire aura confirmé ou refusé votre demande.</p>'
+            . ($montant === null ? '' : '<p>Pour suivre votre demande et régler le montant :</p>'
+                . Mailer::bouton(url('/reserver/suivi/' . $jeton), 'Suivre ma réservation et payer'));
         Mailer::envoyer($donnees['demandeur_email'], 'Accusé de réception de votre demande de réservation', $corps);
     }
 
     /** Notification immédiate : chaque gestionnaire actif et l'adresse officielle de l'ONG. */
-    private function notifierEquipe(array $donnees, array $salle, int $id): void
+    private function notifierEquipe(array $donnees, array $salle, int $id, ?int $montant, ?string $modePaiement): void
     {
         $destinataires = [];
         foreach (User::gestionnaires() as $gestionnaire) {
@@ -174,8 +202,10 @@ final class ReservationController
                 . '<li><strong>Événement :</strong> ' . e($donnees['evenement']) . '</li>'
                 . '<li><strong>Demandeur :</strong> ' . e($donnees['demandeur_nom']) . '</li>'
                 . '<li><strong>Contact :</strong> ' . $contact . '</li>'
-                . '<li><strong>Date :</strong> ' . e(format_date_fr($donnees['date_reservation'])) . ' de ' . e(format_heure($donnees['heure_debut'])) . ' à ' . e(format_heure($donnees['heure_fin'])) . '</li></ul>'
-                . Mailer::bouton(url('/login'), 'Examiner la demande')
+                . '<li><strong>Date :</strong> ' . e(format_date_fr($donnees['date_reservation'])) . ' de ' . e(format_heure($donnees['heure_debut'])) . ' à ' . e(format_heure($donnees['heure_fin'])) . '</li>'
+                . ($montant === null ? '' : '<li><strong>Paiement :</strong> ' . e(format_fcfa($montant)) . ' · ' . e($modePaiement === Paiement::MODE_FEDAPAY ? 'en ligne (FedaPay)' : 'manuel (dépôt ou espèces)') . '</li>')
+                . '</ul>'
+                . Mailer::bouton(url('/paiements'), 'Examiner la demande et les paiements')
             );
         }
     }
@@ -196,6 +226,11 @@ final class ReservationController
         $action = $_POST['action'] ?? '';
         if (!isset(self::TRANSITIONS[$action])) {
             Flash::set('erreur', 'Action inconnue.');
+            redirect('/reservations');
+        }
+
+        if ($action === 'valider' && $reservation['montant_total'] !== null && $reservation['paiement_statut'] !== 'PAYE') {
+            Flash::set('erreur', 'Validation impossible : le paiement de cette réservation n\'est pas encore confirmé. Vérifiez-le dans la page Paiements.');
             redirect('/reservations');
         }
 

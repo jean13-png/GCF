@@ -30,6 +30,7 @@ use App\Controllers\FormationController;
 use App\Controllers\HomeController;
 use App\Controllers\InscriptionController;
 use App\Controllers\MailLogController;
+use App\Controllers\PaiementController;
 use App\Controllers\PlanningController;
 use App\Controllers\ReservationController;
 use App\Controllers\SalleController;
@@ -71,6 +72,18 @@ $router->get('/reservations', [ReservationController::class, 'index'], ['ADMIN',
 $router->get('/reservations/nouvelle', [ReservationController::class, 'form'], ['ADMIN', 'GESTIONNAIRE', 'RESPONSABLE']);
 $router->post('/reservations/enregistrer', [ReservationController::class, 'enregistrer'], ['ADMIN', 'GESTIONNAIRE', 'RESPONSABLE']);
 $router->post('/reservations/statut/{id}', [ReservationController::class, 'changerStatut'], ['ADMIN', 'GESTIONNAIRE']);
+
+// ── Paiements des salles (tarifs, vérification, suivi public par lien personnel) ──
+$router->get('/paiements', [PaiementController::class, 'index'], ['ADMIN', 'GESTIONNAIRE']);
+$router->post('/paiements/tarifs', [PaiementController::class, 'enregistrerTarifs'], ['ADMIN']);
+$router->post('/paiements/{id}/valider', [PaiementController::class, 'valider'], ['ADMIN', 'GESTIONNAIRE']);
+$router->post('/paiements/{id}/refuser', [PaiementController::class, 'refuser'], ['ADMIN', 'GESTIONNAIRE']);
+$router->get('/paiements/{id}/preuve/{numero}', [PaiementController::class, 'preuve'], ['ADMIN', 'GESTIONNAIRE']);
+$router->get('/reserver/suivi/{jeton}', [PaiementController::class, 'suivi']);
+$router->post('/reserver/suivi/{jeton}/fedapay', [PaiementController::class, 'fedapay']);
+$router->get('/reserver/suivi/{jeton}/retour', [PaiementController::class, 'fedapayRetour']);
+$router->post('/reserver/suivi/{jeton}/depot', [PaiementController::class, 'depot']);
+$router->post('/reserver/suivi/{jeton}/especes', [PaiementController::class, 'especes']);
 
 // ── Avis après réservation (lien personnel, sans connexion) ───────
 $router->get('/avis/{token}', [AvisController::class, 'afficherPublique']);

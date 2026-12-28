@@ -41,6 +41,12 @@ final class Salle
         );
     }
 
+    /** Tarif horaire (FCFA) ; null = pas de tarif, donc pas de paiement demandé. */
+    public static function definirTarif(int $id, ?float $tarif): void
+    {
+        Database::execute('UPDATE salles SET tarif_horaire = ? WHERE id = ?', [$tarif, $id]);
+    }
+
     public static function basculerMaintenance(int $id): void
     {
         Database::execute('UPDATE salles SET maintenance = 1 - maintenance WHERE id = ?', [$id]);
