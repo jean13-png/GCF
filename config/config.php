@@ -41,7 +41,7 @@ return [
     ],
     // Adresse officielle de l'ONG : elle reçoit une notification à chaque nouvelle demande.
     'notifications' => [
-        'ong_email' => 'infos@ongglobalactionsolidarite.com',
+        'ong_email' => 'onggasinfos@ongglobalactionsolidarite.com',
     ],
     'planning' => [
         // Plage horaire affichée dans les grilles du planning ( configurable ).

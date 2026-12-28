@@ -6,7 +6,7 @@ namespace App\Core;
  * Driver "log"  : chaque e-mail est journalisé en base (mode local / démonstration).
  * Driver "mail"  : envoi via la fonction mail() de PHP (hébergement configuré).
  * Driver "smtp"  : envoi réel via PHPMailer et le SMTP de la boîte officielle
- *                  de l'ONG (infos@ongglobalactionsolidarite.com, Hostinger).
+ *                  de l'ONG (onggasinfos@ongglobalactionsolidarite.com, Hostinger).
  */
 final class Mailer
 {
@@ -30,7 +30,7 @@ final class Mailer
     }
 
     /**
-     * Envoi réel via PHPMailer sur le SMTP Hostinger de la boîte infos@.
+     * Envoi réel via PHPMailer sur le SMTP Hostinger de la boîte onggasinfos@.
      * Retourne le statut à journaliser (ENVOYE / ECHEC).
      */
     private static function envoyerSmtp(string $destinataire, string $sujet, string $html): string
